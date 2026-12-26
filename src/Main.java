@@ -5,6 +5,8 @@ public class Main {
         runTask1();
         System.out.println();
         runTask2();
+        System.out.println();
+        runTask3();
     }
 
     // Task 1 test: add 5 students, remove 1 by ID, search 1 by ID, and print final list.
@@ -66,5 +68,31 @@ public class Main {
         System.out.println("=== END OF TASK 2 ===");
     }
 
-    // runTask3() and runTask4() will be added in the next tasks.
+    // Task 3 test: push 5 drop records, pop 2 and print them, then print remaining 3.
+    public static void runTask3() {
+        System.out.println("=== TASK 3 ===");
+
+        DropStack stack = new DropStack();
+
+        stack.push(new DropRecord(101, "CENG201"));
+        stack.push(new DropRecord(102, "MATH201"));
+        stack.push(new DropRecord(103, "PHYS101"));
+        stack.push(new DropRecord(104, "CENG205"));
+        stack.push(new DropRecord(105, "HIST101"));
+
+        System.out.println("Initial stack size: " + stack.size());
+        System.out.println("Top record (peek): " + stack.peek());
+
+        System.out.println("\nPopping 2 drop records:");
+        for (int i = 1; i <= 2; i++) {
+            DropRecord popped = stack.pop();
+            System.out.println("Popped #" + i + ": " + popped);
+        }
+
+        System.out.println("\nRemaining drop stack (size = " + stack.size() + "):");
+        stack.printStack();
+        System.out.println("=== END OF TASK 3 ===");
+    }
+
+    // runTask4() will be added in Task 4.
 }
