@@ -88,5 +88,40 @@ public class StudentList {
         }
     }
 
-    // sortByGpa() will be added here in Task 4
+    // Sorts the student list from highest GPA to lowest GPA using Insertion Sort.
+    // We build a new sorted chain by taking each node from the original list and inserting it
+    // into its right spot. No extra array is needed, so extra space is O(1) and time is O(n^2).
+    // Using > for the head check and >= inside the loop keeps equal-GPA students in original order (stable).
+    public void sortByGpa() {
+        // 0 or 1 student is already sorted
+        if (head == null || head.next == null) {
+            return;
+        }
+
+        StudentNode sorted = null; // head of the newly built sorted list
+        StudentNode current = head;
+
+        while (current != null) {
+            // save the next node before we change current.next
+            StudentNode next = current.next;
+
+            // if sorted is empty or current has a strictly higher GPA than sorted head, insert at front
+            if (sorted == null || current.data.getGpa() > sorted.data.getGpa()) {
+                current.next = sorted;
+                sorted = current;
+            } else {
+                // otherwise walk until we find the last node with GPA >= current's GPA
+                StudentNode temp = sorted;
+                while (temp.next != null && temp.next.data.getGpa() >= current.data.getGpa()) {
+                    temp = temp.next;
+                }
+                current.next = temp.next;
+                temp.next = current;
+            }
+
+            current = next;
+        }
+
+        head = sorted;
+    }
 }
