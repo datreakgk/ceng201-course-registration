@@ -7,6 +7,8 @@ public class Main {
         runTask2();
         System.out.println();
         runTask3();
+        System.out.println();
+        runTask4();
     }
 
     // Task 1 test: add 5 students, remove 1 by ID, search 1 by ID, and print final list.
@@ -94,5 +96,51 @@ public class Main {
         System.out.println("=== END OF TASK 3 ===");
     }
 
-    // runTask4() will be added in Task 4.
+    // Task 4 test: integrate all structures with 10 students, 5 requests, 2 drops, 4 processes, and GPA sort.
+    public static void runTask4() {
+        System.out.println("=== TASK 4 ===");
+
+        UniversitySystem system = new UniversitySystem();
+
+        // Add 10 students with mixed GPAs
+        system.addStudent(new Student(201, "Elif Aydin", "CENG", 3.10, 55));
+        system.addStudent(new Student(202, "Burak Yildiz", "EEE", 3.85, 92));
+        system.addStudent(new Student(203, "Selin Arslan", "CENG", 2.75, 48));
+        system.addStudent(new Student(204, "Mert Sahin", "ME", 3.50, 72));
+        system.addStudent(new Student(205, "Deniz Kurt", "CENG", 3.92, 105));
+        system.addStudent(new Student(206, "Ece Tas", "IE", 2.45, 36));
+        system.addStudent(new Student(207, "Kaan Polat", "CENG", 3.50, 68));
+        system.addStudent(new Student(208, "Nazli Koc", "EEE", 3.30, 64));
+        system.addStudent(new Student(209, "Emre Aksoy", "ME", 2.90, 51));
+        system.addStudent(new Student(210, "Irem Yilmaz", "CENG", 3.68, 84));
+
+        // Add 5 registration requests (ID 999 is not registered, to demonstrate the error case)
+        system.addRegistrationRequest(new RegistrationRequest(201, "CENG201"));
+        system.addRegistrationRequest(new RegistrationRequest(205, "CENG301"));
+        system.addRegistrationRequest(new RegistrationRequest(999, "CENG201"));
+        system.addRegistrationRequest(new RegistrationRequest(202, "EEE204"));
+        system.addRegistrationRequest(new RegistrationRequest(210, "CENG205"));
+
+        // Add 2 course-drop records
+        system.addDropRecord(new DropRecord(203, "PHYS102"));
+        system.addDropRecord(new DropRecord(206, "MATH102"));
+
+        // Process 4 out of 5 requests (1 request remains in the queue)
+        System.out.println("Processing 4 registration requests:");
+        for (int i = 1; i <= 4; i++) {
+            System.out.print("Process #" + i + ": ");
+            system.processRegistrationRequest();
+        }
+
+        // Print the full system state before sorting
+        System.out.println();
+        system.printSystemState();
+
+        // Sort students by GPA and print the sorted list
+        System.out.println();
+        system.sortStudentsByGpa();
+        system.printSortedStudents();
+
+        System.out.println("=== END OF TASK 4 ===");
+    }
 }
